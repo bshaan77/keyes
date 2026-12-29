@@ -113,7 +113,7 @@ func (p *pool) close() {
 func (p *pool) use(ctx context.Context, fn func(context.Context, *mcp.ClientSession) error) error {
 	s := p.take()
 	if s == nil {
-		return errors.New("source busy")
+		return &providerError{"busy", "source busy"}
 	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
@@ -131,16 +131,16 @@ func (p *pool) use(ctx context.Context, fn func(context.Context, *mcp.ClientSess
 	}
 	switch status {
 	case 401:
-		return errors.New("upstream authentication failed; check token and restart")
+		return &providerError{"authentication", "upstream authentication failed; check token and restart"}
 	case 403:
-		return errors.New("upstream access denied; check scopes")
+		return &providerError{"forbidden", "upstream access denied; check scopes"}
 	case 413:
-		return errors.New("upstream payload too large")
+		return &providerError{"payload_limit", "upstream payload too large"}
 	case 429:
-		return errors.New("upstream rate limited")
+		return &providerError{"provider_rate_limit", "upstream rate limited"}
 	}
 	if ctx.Err() != nil {
-		return errors.New("request cancelled or timed out")
+		return &providerError{"interrupted", "request cancelled or timed out"}
 	}
 	return errors.New("upstream unavailable or incompatible")
 }
@@ -167,3 +167,7 @@ func (p *pool) list(ctx context.Context) ([]*mcp.Tool, error) {
 	})
 	return tools, err
 }
+
+type providerError struct{ kind, message string }
+
+func (e *providerError) Error() string { return e.message }

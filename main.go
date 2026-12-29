@@ -157,12 +157,17 @@ func (g *gateway) serve(ctx context.Context, listen string) error {
 
 func run(ctx context.Context, args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: keyes <serve|inspect|check|validate|demo> [flags]")
+		return errors.New("usage: keyes <serve|inspect|check|validate|demo|stats> [flags]")
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	var path, listen string
 	var s source
 	switch args[0] {
+	case "stats":
+		if len(args) != 1 {
+			return errors.New("usage: keyes stats < log.jsonl")
+		}
+		return stats(os.Stdin, os.Stdout)
 	case "inspect":
 		flags.StringVar(&s.Name, "name", "app", "local source name")
 		flags.StringVar(&s.URL, "url", "", "public MCP endpoint")

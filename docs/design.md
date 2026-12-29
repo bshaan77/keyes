@@ -13,7 +13,7 @@ MCP client ──► stdio or HTTP ──► lookup ──► access and schema 
 
 ## Keep discovery off the request path
 
-At startup Keyes validates the configuration, resolves schemas locally and indexes approved tool IDs. Direct calls use a map lookup. Compact search scans the sorted catalog, preferring matches in names over descriptions. It returns the schema alongside each match so the agent can prepare arguments immediately.
+At startup Keyes validates the configuration, resolves schemas locally and indexes approved tool IDs. Direct calls use a map lookup. Compact search ranks exact IDs and operation names above partial name and description matches. It keeps the best five results, breaks ties by ID and sets `truncated` when more matches exist. It returns the schema alongside each match so the agent can prepare arguments immediately.
 
 A disabled tool has no route. Caller input cannot select a destination, credential or remote operation outside the catalog. A new remote operation cannot silently appear in a client's tool list. A provider can still change what an existing operation does. Review providers, run the live check and use the narrowest available token scopes.
 
@@ -51,6 +51,6 @@ Median of three runs on Apple M5 Pro, darwin/arm64, Go 1.27.5. Each run reports 
 | --- | ---: | ---: | ---: |
 | Create and close an MCP session each call | 241 µs | 4 | 897 |
 | Reuse an MCP session | 69 µs | ~1 | 311 |
-| Local search across 1,000 tools, one match | 28 µs | 0 | 3 |
+| Local search across 1,000 tools, one match | 28 µs | 0 | 4 |
 
 These measurements isolate the upstream session path and local search. They exclude client transport, model latency, external network delays and real provider execution. Measure tail latency with your own tools before sizing a deployment.

@@ -60,11 +60,19 @@ func (g *gateway) invoke(ctx context.Context, id, access string, args json.RawMe
 	})
 	if e != nil {
 		outcome = "transport_error"
+		var problem *providerError
+		if errors.As(e, &problem) {
+			outcome = problem.kind
+		}
 		return failed(fmt.Sprintf("%s. Execution may be incomplete. Verify before repeating. Reference %s", e, requestID)), nil
 	}
-	if result.IsError || result.NeedsInput() {
+	if result.NeedsInput() {
+		outcome = "input_required"
+		return failed("upstream tool requires interaction. Reference " + requestID), nil
+	}
+	if result.IsError {
 		outcome = "tool_error"
-		return failed("upstream tool failed or requires interaction. Check the provider. Reference " + requestID), nil
+		return failed("upstream tool failed. Check the provider. Reference " + requestID), nil
 	}
 	outcome = "ok"
 	return &mcp.CallToolResult{Content: result.Content, StructuredContent: result.StructuredContent}, nil
@@ -87,27 +95,8 @@ type match struct {
 }
 
 type results struct {
-	Matches []match `json:"matches"`
-}
-
-func (g *gateway) search(q string) results {
-	words := strings.Fields(strings.ToLower(q))
-	hits := results{Matches: []match{}}
-	// Stable name matches first. Stop once the response budget is full.
-	for _, nameOnly := range []bool{true, false} {
-		for _, r := range g.ordered {
-			name := r.foldedID
-			inName := !slices.ContainsFunc(words, func(w string) bool { return !strings.Contains(name, w) })
-			if inName != nameOnly || (!inName && slices.ContainsFunc(words, func(w string) bool { return !strings.Contains(r.keywords, w) })) {
-				continue
-			}
-			hits.Matches = append(hits.Matches, match{r.id, r.Access, r.Description, r.Schema})
-			if len(hits.Matches) == 5 {
-				return hits
-			}
-		}
-	}
-	return hits
+	Matches   []match `json:"matches"`
+	Truncated bool    `json:"truncated"`
 }
 
 func (g *gateway) server() *mcp.Server {
@@ -123,7 +112,7 @@ func (g *gateway) server() *mcp.Server {
 		}
 		return s
 	}
-	mcp.AddTool(s, &mcp.Tool{Name: "find", Description: "Find up to five tools and their input schemas. Search by name or keyword.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
+	mcp.AddTool(s, &mcp.Tool{Name: "find", Description: "Find up to five tools with their input schemas. If truncated, add a more specific keyword.", Annotations: &mcp.ToolAnnotations{ReadOnlyHint: true}},
 		func(ctx context.Context, req *mcp.CallToolRequest, in query) (*mcp.CallToolResult, results, error) {
 			if !g.budget.Allow() {
 				return nil, results{}, errors.New("rate limited")

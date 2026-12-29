@@ -1,0 +1,20 @@
+{
+  "source": "demo",
+  "tools": [
+    {"name":"archive", "description":"Archive a document"},
+    {"name":"list", "description":"List documents in a folder"},
+    {"name":"list_archives", "description":"List archived documents"},
+    {"name":"list_images", "description":"List document images"},
+    {"name":"list_notes", "description":"List document notes"},
+    {"name":"list_tags", "description":"List document tags"},
+    {"name":"search", "description":"Find documents by keyword"},
+    {"name":"secret", "description":"Read hidden documents", "disabled":true}
+  ],
+  "cases": [
+    {"query":"list", "first":"list", "truncated":false},
+    {"query":"please list my images", "first":"list_images", "truncated":false},
+    {"query":"document", "first":"archive", "truncated":true},
+    {"query":"hidden", "first":"", "truncated":false},
+    {"query":"KEYWORD", "first":"search", "truncated":false}
+  ]
+}
