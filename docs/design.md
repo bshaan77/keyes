@@ -1,4 +1,4 @@
-# How Latchway routes a call
+# How Keyes routes a call
 
 ```text
                  review and restart
@@ -13,7 +13,7 @@ MCP client ──► stdio or HTTP ──► lookup ──► access and schema 
 
 ## Keep discovery off the request path
 
-At startup Latchway validates the configuration, resolves schemas locally and indexes approved tool IDs. Direct calls use a map lookup. Compact search scans the sorted catalog, preferring matches in names over descriptions. It returns the schema alongside each match so the agent can prepare arguments immediately.
+At startup Keyes validates the configuration, resolves schemas locally and indexes approved tool IDs. Direct calls use a map lookup. Compact search scans the sorted catalog, preferring matches in names over descriptions. It returns the schema alongside each match so the agent can prepare arguments immediately.
 
 A disabled tool has no route. Caller input cannot select a destination, credential or remote operation outside the catalog. A new remote operation cannot silently appear in a client's tool list. A provider can still change what an existing operation does. Review providers, run the live check and use the narrowest available token scopes.
 

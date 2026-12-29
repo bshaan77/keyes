@@ -136,9 +136,9 @@ func (g *gateway) serve(ctx context.Context, listen string) error {
 	if err != nil || (host != "127.0.0.1" && host != "::1") {
 		return errors.New("listen on 127.0.0.1 or [::1] only")
 	}
-	token := os.Getenv("LATCHWAY_TOKEN")
+	token := os.Getenv("KEYES_TOKEN")
 	if len(token) < 32 || strings.ContainsAny(token, " \r\n\t") {
-		return errors.New("set LATCHWAY_TOKEN to a random token of at least 32 characters")
+		return errors.New("set KEYES_TOKEN to a random token of at least 32 characters")
 	}
 	for _, p := range g.pools {
 		if p.token == token {
@@ -157,7 +157,7 @@ func (g *gateway) serve(ctx context.Context, listen string) error {
 
 func run(ctx context.Context, args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: latchway <serve|inspect|check|validate|demo> [flags]")
+		return errors.New("usage: keyes <serve|inspect|check|validate|demo> [flags]")
 	}
 	flags := flag.NewFlagSet(args[0], flag.ContinueOnError)
 	var path, listen string
@@ -172,7 +172,7 @@ func run(ctx context.Context, args []string) error {
 			flags.StringVar(&listen, "listen", "", "loopback host:port (default stdio)")
 		}
 		if args[0] != "demo" {
-			flags.StringVar(&path, "config", "latchway.json", "reviewed config file")
+			flags.StringVar(&path, "config", "keyes.json", "reviewed config file")
 		}
 	default:
 		return errors.New("unknown command")

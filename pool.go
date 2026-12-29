@@ -11,7 +11,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-var app = &mcp.Implementation{Name: "latchway", Version: "0.1.0"}
+var app = &mcp.Implementation{Name: "keyes", Version: "0.1.0"}
 var quiet = slog.New(slog.DiscardHandler)
 
 type slot struct {

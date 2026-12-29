@@ -95,10 +95,10 @@ func TestInvalidConfig(t *testing.T) {
 		func(s *source) {
 			s.Tools[0].Schema = json.RawMessage(`{"type":"object","$ref":"https://example.org/schema"}`)
 		},
-		func(s *source) { s.URL = "https://example.org"; s.TokenEnv = "LATCHWAY_TOKEN" },
+		func(s *source) { s.URL = "https://example.org"; s.TokenEnv = "KEYES_TOKEN" },
 		func(s *source) {
 			s.URL = "https://example.org"
-			s.TokenEnv = "LATCHWAY_UNSET_TEST"
+			s.TokenEnv = "KEYES_UNSET_TEST"
 			t.Setenv(s.TokenEnv, "")
 		},
 	} {

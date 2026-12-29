@@ -1,33 +1,35 @@
-![Latchway • MCP gateway for AI agents](docs/latchway.svg)
+![Keyes • MCP gateway for AI agents](docs/keyes.svg)
 
-Latchway is an MCP gateway that connects AI agents to the tools your organization approves. Teams can review a tool catalog in version control, distribute it across workstations and CI jobs, and keep credentials local to each deployment. The gateway runs as a single Go binary with no database or background sync.
+**One gateway to your organization’s tools.**
+
+Keyes (pronounced “keys”) is an MCP gateway that connects AI agents to the tools your organization approves. Teams can review a tool catalog in version control, distribute it across workstations and CI jobs, and keep credentials local to each deployment. The gateway runs as a single Go binary with no database or background sync.
 
 ## Try it locally
 
 Build with Go 1.27.5 or later. The demo runs a word counter entirely in memory.
 
 ```sh
-go build -trimpath -o latchway .
-./latchway check -config examples/demo.json
+go build -trimpath -o keyes .
+./keyes check -config examples/demo.json
 go test -run '^TestStdio$' -v
 ```
 
-To try it in a client that uses a JSON MCP configuration, replace the executable path below. The client launches Latchway and communicates over standard input and output.
+To try it in a client that uses a JSON MCP configuration, replace the executable path below. The client launches Keyes and communicates over standard input and output.
 
 ```json
 {
   "mcpServers": {
-    "latchway": {
-      "command": "/absolute/path/to/latchway",
+    "keyes": {
+      "command": "/absolute/path/to/keyes",
       "args": ["demo"]
     }
   }
 }
 ```
 
-Ask the client to count the words in “one small gateway” with Latchway. It should find `bench__count_words` and return **3 words**.
+Ask the client to count the words in “one small gateway” with Keyes. It should find `bench__count_words` and return **3 words**.
 
-For a real provider, use `["serve", "-config", "/absolute/path/to/examples/learn.json"]`. The [Microsoft Learn example](examples/learn.json) enables only documentation search. Queries go to Microsoft. To test that path explicitly, run `LATCHWAY_LIVE=1 go test -run '^TestLiveLearn$' -v`.
+For a real provider, use `["serve", "-config", "/absolute/path/to/examples/learn.json"]`. The [Microsoft Learn example](examples/learn.json) enables only documentation search. Queries go to Microsoft. To test that path explicitly, run `KEYES_LIVE=1 go test -run '^TestLiveLearn$' -v`.
 
 ## Choose how the client sees tools
 
@@ -44,16 +46,16 @@ For example, call `find` with `{"query":"count words"}`, then call `read` with `
 2. Generate a candidate file. This contacts the endpoint and lists tools. It leaves every operation **off**.
 
    ```sh
-   ./latchway inspect -name docs -url https://example.org/mcp \
+   ./keyes inspect -name docs -url https://example.org/mcp \
      -token-env DOCS_TOKEN > candidate.local.json
    ```
 
-3. Review the URL, descriptions, schemas and permissions. Remove unneeded entries. Set `access` to `read` only for operations you have verified are read-only. Use `write` for changes. Merge the approved source into the `sources` array in `latchway.json`. Source names must be unique. See the [demo config](examples/demo.json).
-4. Run the checks, then restart the client with `serve -config /absolute/path/to/latchway.json`.
+3. Review the URL, descriptions, schemas and permissions. Remove unneeded entries. Set `access` to `read` only for operations you have verified are read-only. Use `write` for changes. Merge the approved source into the `sources` array in `keyes.json`. Source names must be unique. See the [demo config](examples/demo.json).
+4. Run the checks, then restart the client with `serve -config /absolute/path/to/keyes.json`.
 
    ```sh
-   ./latchway validate -config latchway.json
-   ./latchway check -config latchway.json
+   ./keyes validate -config keyes.json
+   ./keyes check -config keyes.json
    ```
 
 `validate` checks the file, schemas and required environment variables offline. `check` connects to each provider and compares enabled tool names and input schemas. A successful list does not guarantee permission to execute a tool. Rerun the check periodically and after credential changes. The running process never adopts remote catalog changes automatically.
@@ -71,11 +73,11 @@ Each process shares one set of permissions and upstream credentials across its c
 For local clients that share the same permissions, start one process with a fresh high-entropy bearer token.
 
 ```sh
-export LATCHWAY_TOKEN="$(openssl rand -hex 32)"
-./latchway serve -config examples/learn.json -listen 127.0.0.1:7841
+export KEYES_TOKEN="$(openssl rand -hex 32)"
+./keyes serve -config examples/learn.json -listen 127.0.0.1:7841
 ```
 
-Point a native Streamable HTTP client at `http://127.0.0.1:7841/mcp` and configure its bearer token from the same environment variable. All clients of this process share permissions, upstream sessions and rate limits. Keep this listener on your machine.
+Point a native Streamable HTTP client at `http://127.0.0.1:7841/mcp` and configure its bearer token from `KEYES_TOKEN`. All clients of this process share permissions, upstream sessions and rate limits. Keep this listener on your machine.
 
 ## Engineering
 

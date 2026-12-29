@@ -58,7 +58,7 @@ func transportFor(s source) (*http.Transport, string, error) {
 	}
 	token := ""
 	if s.TokenEnv != "" {
-		if !envName.MatchString(s.TokenEnv) || s.TokenEnv == "LATCHWAY_TOKEN" {
+		if !envName.MatchString(s.TokenEnv) || s.TokenEnv == "KEYES_TOKEN" {
 			return nil, "", errors.New("invalid or reserved tokenEnv")
 		}
 		token = os.Getenv(s.TokenEnv)

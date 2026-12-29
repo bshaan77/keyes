@@ -1,4 +1,4 @@
-module github.com/bshaan77/latchway
+module github.com/bshaan77/keyes
 
 go 1.27.5
 

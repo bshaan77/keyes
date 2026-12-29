@@ -1,5 +1,5 @@
-/latchway
-/latchway.json
+/keyes
+/keyes.json
 *.local.json
 .env*
 *.prof

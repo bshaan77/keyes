@@ -11,7 +11,7 @@ import (
 
 // Run the real CLI over OS pipes, using the test binary as its own subprocess.
 func TestStdioProcess(t *testing.T) {
-	if os.Getenv("LATCHWAY_TEST_CHILD") == "1" {
+	if os.Getenv("KEYES_TEST_CHILD") == "1" {
 		if err := run(t.Context(), os.Args[len(os.Args)-3:]); err != nil {
 			os.Exit(1)
 		}
@@ -25,7 +25,7 @@ func stdio(t *testing.T, config string) *mcp.ClientSession {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(exe, "-test.run=^TestStdioProcess$", "--", "serve", "-config", config)
-	cmd.Env = append(os.Environ(), "LATCHWAY_TEST_CHILD=1")
+	cmd.Env = append(os.Environ(), "KEYES_TEST_CHILD=1")
 	return connect(t, &mcp.CommandTransport{Command: cmd})
 }
 
@@ -42,8 +42,8 @@ func TestStdio(t *testing.T) {
 }
 
 func TestLiveLearn(t *testing.T) {
-	if os.Getenv("LATCHWAY_LIVE") != "1" {
-		t.Skip("opt in to Microsoft Learn with LATCHWAY_LIVE=1")
+	if os.Getenv("KEYES_LIVE") != "1" {
+		t.Skip("opt in to Microsoft Learn with KEYES_LIVE=1")
 	}
 	c := stdio(t, "examples/learn.json")
 	for _, q := range []string{"Azure Functions", "Azure Storage"} {
