@@ -1,0 +1,16 @@
+name: Feature request
+description: Propose a use case or improvement.
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What should change?
+      description: Describe an example, any permission changes and how to verify it.
+    validations:
+      required: true

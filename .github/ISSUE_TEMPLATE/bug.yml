@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible problem with a synthetic example.
+body:
+  - type: markdown
+    attributes:
+      value: "For security reports, use [private reporting](https://github.com/bshaan77/keyes/security/advisories/new). Remove tokens and private data."
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include the smallest safe config and command sequence.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Keyes commit, Go version, OS and transport
+    validations:
+      required: true

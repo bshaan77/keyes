@@ -4,3 +4,7 @@
 .env*
 *.prof
 .DS_Store
+*.jsonl
+*.log
+*.pem
+*.key
