@@ -27,7 +27,7 @@ A transport failure retires the session. The next explicit call can open a new o
 
 | Boundary | Behavior |
 | --- | --- |
-| Identity | One trusted operator per process. Stdio relies on OS process access. Loopback HTTP requires a distinct bearer token and rejects requests carrying a browser origin. |
+| Identity | One set of permissions per process. Stdio relies on OS process access. Loopback HTTP requires a distinct bearer token and rejects requests carrying a browser origin. |
 | Upstream | Public HTTPS on port 443, fixed URL, no query, credentials in URL, redirects or environment proxies. A socket check rejects private, loopback, link-local and selected reserved addresses after DNS resolution. |
 | Work | 20 tool calls per second per process with burst 40, 16 concurrent invocations, 4 sessions per source. Busy callers receive an error. |
 | Bytes | 256 KiB per inbound frame or HTTP body, 2 MiB per upstream response, 32 KiB per enabled schema and 8 MiB per configuration. Listing stops at 8 pages or 2,048 tools per source. |
@@ -37,7 +37,7 @@ Protect configuration files like code. Anyone who can edit a source URL or token
 
 The operator classifies read and write behavior. The gateway enforces that routing distinction, while the provider controls real permissions. A client with access to the process can use all enabled routes. For a read-only client, omit every write tool and use read-only upstream grants. Restart to apply policy or credential changes.
 
-A shared deployment would need authenticated principals, per-principal authorization at discovery and execution, separate credential and session lifecycles, revocation, quotas and audit retention. Keep separate processes and credentials for independent users.
+A central service that distinguishes individual callers would need authenticated principals, per-principal authorization at discovery and execution, separate credential and session lifecycles, revocation, quotas and audit retention. Keep separate processes and credentials for independent users.
 
 ## Reproduce the measurements
 

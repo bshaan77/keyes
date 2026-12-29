@@ -1,6 +1,6 @@
-![Latchway • Personal MCP gateway](docs/latchway.svg)
+![Latchway • MCP gateway for AI agents](docs/latchway.svg)
 
-Latchway connects one person's MCP clients to a reviewed set of remote tools. Pick the tools once, keep the catalog on disk, and reuse connections across calls. The gateway runs as a single Go binary with no database or background sync.
+Latchway is an MCP gateway that connects AI agents to the tools your organization approves. Teams can review a tool catalog in version control, distribute it across workstations and CI jobs, and keep credentials local to each deployment. The gateway runs as a single Go binary with no database or background sync.
 
 ## Try it locally
 
@@ -58,9 +58,17 @@ For example, call `find` with `{"query":"count words"}`, then call `read` with `
 
 `validate` checks the file, schemas and required environment variables offline. `check` connects to each provider and compares enabled tool names and input schemas. A successful list does not guarantee permission to execute a tool. Rerun the check periodically and after credential changes. The running process never adopts remote catalog changes automatically.
 
+## Roll out across an organization
+
+A platform team can maintain a shared catalog while each developer or workload runs its own gateway process. For example, distribute the same read-only catalog to engineers and CI jobs, then inject a separate, scoped provider token into each environment. Keep write operations in a separate catalog for workloads that need them.
+
+Review catalog changes like code, especially endpoint URLs and credential variable names. Run `validate` before rollout, run `check` against the approved providers, and restart affected processes to load changes.
+
+Each process shares one set of permissions and upstream credentials across its clients. Run separate processes for users or workloads that need different access or independent audit trails. See [deployment boundaries](docs/design.md#limits-and-operating-assumptions).
+
 ## Connect over loopback HTTP
 
-For multiple local clients owned by the same person, start one process with a fresh high-entropy bearer token.
+For local clients that share the same permissions, start one process with a fresh high-entropy bearer token.
 
 ```sh
 export LATCHWAY_TOKEN="$(openssl rand -hex 32)"
