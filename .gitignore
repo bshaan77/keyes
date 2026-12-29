@@ -1,0 +1,6 @@
+/latchway
+/latchway.json
+*.local.json
+.env*
+*.prof
+.DS_Store

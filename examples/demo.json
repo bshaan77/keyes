@@ -1,0 +1,28 @@
+{
+  "mode": "compact",
+  "sources": [
+    {
+      "name": "bench",
+      "url": "demo://local",
+      "tools": [
+        {
+          "name": "count_words",
+          "access": "read",
+          "description": "Count whitespace-separated words in text.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        }
+      ]
+    }
+  ]
+}

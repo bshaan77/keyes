@@ -1,0 +1,26 @@
+{
+  "mode": "direct",
+  "sources": [
+    {
+      "name": "learn",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "tools": [
+        {
+          "name": "microsoft_docs_search",
+          "access": "read",
+          "description": "Search Microsoft Learn for documentation by topic.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "default": null,
+                "description": "a query or topic about Microsoft/Azure products, services, platforms, developer tools, frameworks, or APIs"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
