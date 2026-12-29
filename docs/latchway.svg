@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title">
+  <title id="title">Latchway — personal MCP gateway</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.5" fill="#506366"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop offset="0" stop-color="#0d2226"/>
+      <stop offset=".59" stop-color="#0d2226"/>
+      <stop offset="1" stop-color="#0d2226" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="18" fill="#0d2226"/>
+  <rect width="1200" height="280" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#fade)"/>
+  <g stroke="#c6fa7a" stroke-width="25" fill="none">
+    <path d="M83 71v99q0 28 28 28h94"/>
+    <path d="M138 150v-33q0-32 32-32h35v65z"/>
+  </g>
+  <text x="261" y="155" font-family="Helvetica Neue,Arial,sans-serif" font-size="106" font-weight="700" letter-spacing="-5" fill="#f1f8ed">Latchway</text>
+  <text x="268" y="209" font-family="Menlo,monospace" font-size="21" letter-spacing="4" fill="#a4c3bf">PERSONAL MCP GATEWAY</text>
+  <g fill="none" stroke-width="6" stroke-linejoin="round">
+    <path stroke="#508383" d="M804 140h76c65 0 55-84 120-84h94M880 140c65 0 55 84 120 84h94"/>
+    <path stroke="#c6fa7a" d="M804 140h290"/>
+    <g fill="#0d2226" stroke="#508383">
+      <circle cx="1104" cy="56" r="13"/><circle cx="1104" cy="224" r="13"/>
+    </g>
+    <circle cx="1104" cy="140" r="13" fill="#c6fa7a"/>
+    <rect x="785" y="123" width="34" height="34" rx="6" fill="#c6fa7a"/>
+  </g>
+</svg>
